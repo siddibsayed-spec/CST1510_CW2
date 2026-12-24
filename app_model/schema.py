@@ -1,10 +1,11 @@
 """
 schema.py - Week 10: create the tables.
 """
-
+# Define a function to create the users table
 
 def create_user_table(conn):
     """Create the users table if it is not there yet."""
+# Create a cursor to execute SQL commands
     cur = conn.cursor()
     cur.execute("""
         CREATE TABLE IF NOT EXISTS users (
@@ -14,4 +15,5 @@ def create_user_table(conn):
             role          TEXT DEFAULT 'user'
         )
     """)
+# Save the database changes
     conn.commit()
