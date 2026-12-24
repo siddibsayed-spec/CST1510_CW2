@@ -9,6 +9,8 @@ from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
+from pathlib import Path
+from app_model.records import load_csv
 # Configure the home page title and layout
 st.set_page_config(page_title="Cyber Security Portal", layout="wide")
 # Initialise the user session
@@ -17,6 +19,15 @@ init_session()
 conn = connect_database()
 # Create the users table if it does not exist
 create_user_table(conn)
+# Load the repository dataset if the records table does not exist
+csv_path = Path(__file__).parent / "DATA" / "raw.csv"
+
+table_exists = conn.execute(
+    "SELECT name FROM sqlite_master WHERE type='table' AND name='records'"
+).fetchone()
+
+if table_exists is None and csv_path.exists():
+    load_csv(conn, csv_path)
 # Display the sidebar heading and navigation instructions
 st.sidebar.title("Cyber Security")
 st.sidebar.caption("Repository Analysis Portal")
